@@ -66,11 +66,15 @@ The closest gem lacks four of the seven pieces, and its id format is the wrong
 one, so neither a fork nor a pull request upstream would get there. This gem
 packages the pattern Fizzy and gruvex already run.
 
-Fixture ids use gruvex's generator rather than Fizzy's: both sort like Rails'
-integer fixture ids, but Fizzy's goes through a float and put 18 of 20,004
-sample ids one millisecond off, while gruvex's is exact integer arithmetic and
-keeps gruvex's existing fixture ids unchanged. Fizzy's `_uuid` label suffix is
-kept; its branch that also gave `:string` columns uuid ids is not (KEY-4).
+Fixture ids use our own generator, for two reasons:
+
+- Rails was checked first: its `FixtureSet.identify(label, :uuid)` gives a
+  UUIDv5, which is not time-ordered, so fixtures would not sort before the
+  records a test creates.
+- Fizzy's generator does the same as ours, but with float math; ours is exact
+  integer math with less code.
+
+Fizzy's `_uuid` label suffix is kept; its branch that also gave `:string` columns uuid ids is not (KEY-4).
 
 ## Rails versions
 

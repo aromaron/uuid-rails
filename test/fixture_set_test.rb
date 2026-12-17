@@ -8,7 +8,7 @@ class FixtureSetTest < ActiveSupport::TestCase
     assert_equal "7", ActiveRecord::Type::Uuid.base36_to_hex(id)[12]
   end
 
-  test "fixture ids match gruvex's so existing fixtures keep their ids" do
+  test "fixture ids stay the same across versions" do
     assert_equal "03ay1pb6x31j0em6alox3ttxc", ActiveRecord::FixtureSet.identify(:one, :uuid)
   end
 
