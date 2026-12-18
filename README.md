@@ -87,4 +87,5 @@ stops running. Widen the range only after the tests pass on the new version.
 
 `bin/ci` runs rubocop and the tests against the dummy app in `test/dummy`.
 
-Parts are adapted from basecamp/fizzy; see `LICENSE.md`.
+MIT licence, except the parts adapted from basecamp/fizzy, which keep Fizzy's
+O'Saasy licence; see `LICENSE.md`.
