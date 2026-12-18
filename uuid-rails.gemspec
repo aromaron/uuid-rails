@@ -6,6 +6,8 @@ Gem::Specification.new do |spec|
   spec.authors = [ "aromaron" ]
   spec.summary = "UUIDv7 primary keys for SQLite Rails apps, stored as blob(16) and shown as base36"
   spec.homepage = "https://github.com/aromaron/uuid-rails"
+  # MIT for our own code; the parts adapted from Fizzy keep its O'Saasy licence (LICENSE.md).
+  spec.licenses = [ "MIT", "Nonstandard" ]
   spec.metadata["allowed_push_host"] = "none"
   spec.required_ruby_version = ">= 3.3"
 
