@@ -22,7 +22,7 @@ string.
 ## Install
 
 ```ruby
-gem "uuid-rails", git: "git@github.com:aromaron/uuid-rails.git", tag: "v0.1.0"
+gem "uuid-rails", git: "git@github.com:aromaron/uuid-rails.git", tag: "v0.1.1"
 ```
 
 The Railtie does the rest. No initializer is needed.
@@ -49,33 +49,6 @@ The Railtie does the rest. No initializer is needed.
 
 Tables that a third-party gem creates with integer keys keep them (KEY-4).
 
-## Why our own code
-
-The fleet takes what Rails ships first, then an existing gem as it is (HSE-1).
-Rails 8.1 has no UUID type for SQLite, and on 17 December 2026 no published gem
-did what KEY-1 asks:
-
-- `uuid_v7` 0.1.6.1 stores `BINARY(16)` but shows canonical dashed UUIDs, not
-  base36. It needs `attribute :x_id, :uuid_v7` on every foreign key and has no
-  schema dumper, no reference default and no fixture ids. Its last release was
-  in March 2025.
-- `rails-uuid-pk` 0.13.0 and `sqlite_crypto` 2.3.0 store UUIDs on SQLite as
-  36-character strings.
-
-The closest gem lacks four of the seven pieces, and its id format is the wrong
-one, so neither a fork nor a pull request upstream would get there. This gem
-packages the pattern Fizzy and gruvex already run.
-
-Fixture ids use our own generator, for two reasons:
-
-- Rails was checked first: its `FixtureSet.identify(label, :uuid)` gives a
-  UUIDv5, which is not time-ordered, so fixtures would not sort before the
-  records a test creates.
-- Fizzy's generator does the same as ours, but with float math; ours is exact
-  integer math with less code.
-
-Fizzy's `_uuid` label suffix is kept; its branch that also gave `:string` columns uuid ids is not (KEY-4).
-
 ## Rails versions
 
 The attribute default hooks `apply_pending_attribute_modifications`, a Rails
@@ -86,6 +59,8 @@ stops running. Widen the range only after the tests pass on the new version.
 ## Development
 
 `bin/ci` runs rubocop and the tests against the dummy app in `test/dummy`.
+The reasons behind the gem's choices are in `docs/decisions/`, and its
+releases in `CHANGELOG.md`.
 
 MIT licence, except the parts adapted from basecamp/fizzy, which keep Fizzy's
 O'Saasy licence; see `LICENSE.md`.
