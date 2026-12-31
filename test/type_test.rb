@@ -27,8 +27,13 @@ class TypeTest < ActiveSupport::TestCase
     account = Account.create!(name: "Bytes")
     stored = Account.connection.select_value("SELECT id FROM accounts WHERE name = 'Bytes'")
 
-    assert_equal 16, stored.bytesize
-    assert_equal account.id, Type.hex_to_base36(stored.unpack1("H*"))
+    if postgresql?
+      assert_equal 16, Account.connection.select_value("SELECT pg_column_size(id) FROM accounts WHERE name = 'Bytes'")
+      assert_equal account.id, Type.new.cast(stored)
+    else
+      assert_equal 16, stored.bytesize
+      assert_equal account.id, Type.hex_to_base36(stored.unpack1("H*"))
+    end
   end
 
   test "generated ids are version 7 and keep creation order within one millisecond" do

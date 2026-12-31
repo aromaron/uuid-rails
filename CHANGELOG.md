@@ -6,6 +6,19 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- PostgreSQL 18 support: native `uuid` columns shown as base36, `uuidv7()` as the
+  default of uuid primary keys, `type: :uuid` as the default for references, and
+  arrays of uuids.
+
+### Changed
+
+- The gem no longer depends on `sqlite3`. An app that relied on it to install
+  `sqlite3` must name it in its own Gemfile. Nothing else changes on SQLite.
+
 ## [0.1.1] - 2026-12-19
 
 ### Changed
@@ -32,6 +45,7 @@ All notable changes to this project are recorded here. The format follows
 - Deterministic UUIDv7 fixture ids from labels, which sort before records a
   test creates.
 
-[Unreleased]: https://github.com/aromaron/uuid-rails/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/aromaron/uuid-rails/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/aromaron/uuid-rails/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/aromaron/uuid-rails/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/aromaron/uuid-rails/releases/tag/v0.1.0

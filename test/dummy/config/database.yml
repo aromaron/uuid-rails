@@ -1,3 +1,11 @@
+<% if ENV["DB"] == "postgresql" %>
+test:
+  adapter: postgresql
+  host: <%= ENV.fetch("PGHOST", "127.0.0.1") %>
+  username: <%= ENV.fetch("PGUSER", "postgres") %>
+  database: uuid_rails_test
+<% else %>
 test:
   adapter: sqlite3
   database: db/test.sqlite3
+<% end %>

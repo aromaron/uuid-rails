@@ -11,8 +11,7 @@ module Uuid
         ActiveRecord::Base.singleton_class.prepend(Uuid::PrimaryKeyDefault)
       end
 
-      # One block per supported adapter. Only SQLite is supported today; another
-      # adapter would add lib/uuid/<adapter>/ and its own block here.
+      # One block per supported adapter, each with its own lib/uuid/<adapter>/.
       ActiveSupport.on_load(:active_record_sqlite3adapter) do
         require "active_record/type/uuid"
         require "uuid/sqlite/schema"
@@ -20,6 +19,16 @@ module Uuid
         ActiveRecord::ConnectionAdapters::SQLite3Adapter.prepend(Uuid::Sqlite::Adapter, Uuid::Sqlite::AddReference)
         ActiveRecord::ConnectionAdapters::SQLite3::TableDefinition.prepend(Uuid::Sqlite::TableDefinition)
         ActiveRecord::ConnectionAdapters::SQLite3::SchemaDumper.prepend(Uuid::Sqlite::SchemaDumper)
+      end
+
+      ActiveSupport.on_load(:active_record_postgresqladapter) do
+        require "uuid/postgresql/schema"
+        # Rails registers its own :uuid for this adapter, so this one overrides it.
+        ActiveRecord::Type.register(:uuid, Uuid::Postgresql::Type, adapter: :postgresql, override: true)
+        singleton_class.prepend(Uuid::Postgresql::TypeMap)
+        prepend(Uuid::Postgresql::AddReference)
+        ActiveRecord::ConnectionAdapters::PostgreSQL::TableDefinition.prepend(Uuid::Postgresql::TableDefinition)
+        ActiveRecord::ConnectionAdapters::PostgreSQL::Table.prepend(Uuid::Postgresql::PrimaryKey)
       end
 
       ActiveSupport.on_load(:active_record_fixture_set) do

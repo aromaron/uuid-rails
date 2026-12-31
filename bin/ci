@@ -4,4 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 bundle exec rubocop
-bundle exec rake test
+DB=sqlite3 bundle exec rake test
+# Needs PostgreSQL 18; see "Development" in the README.
+DB=postgresql bundle exec rake test

@@ -5,10 +5,10 @@ for working on the gem itself.
 
 - The gem knows nothing about the apps that use it: never name one, or an app's
   own rules, in code, comments, docs, commits or PRs.
-- SQLite only for now. Database-specific code lives only in
-  `lib/uuid/<adapter>/` and its Railtie hook; keep everything else neutral so a
-  later version can add adapters (see README, "Databases").
-- Run `bin/ci` before opening a PR and before merging.
+- SQLite and PostgreSQL. Database-specific code lives only in
+  `lib/uuid/<adapter>/` and its Railtie hook; everything else stays neutral
+  (see README, "Databases").
+- `bin/ci` runs the tests on both databases and needs PostgreSQL 18. Run it before opening a PR and before merging.
 - The reasons behind choices go in `docs/decisions/`, one record each;
   releases go in `CHANGELOG.md` (Keep a Changelog).
 - Bump the Rails range in the gemspec only after `bin/ci` passes on that
