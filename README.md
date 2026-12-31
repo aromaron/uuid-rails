@@ -21,7 +21,7 @@ string.
 ## Install
 
 ```ruby
-gem "uuid-rails", git: "git@github.com:aromaron/uuid-rails.git", tag: "v0.1.0"
+gem "uuid-rails", git: "git@github.com:aromaron/uuid-rails.git", tag: "v0.1.1"
 ```
 
 The Railtie does the rest. No initializer is needed.
@@ -48,28 +48,6 @@ The Railtie does the rest. No initializer is needed.
 
 Tables that a third-party gem creates with integer keys keep them.
 
-## Why our own code
-
-Rails 8.1 has no UUID type for SQLite, and on 17 December 2026 no published gem
-stored them as binary, showed them as base36 and covered foreign keys, the
-schema dumper, references and fixtures:
-
-- `uuid_v7` 0.1.6.1 stores `BINARY(16)` but shows canonical dashed UUIDs, not
-  base36. It needs `attribute :x_id, :uuid_v7` on every foreign key and has no
-  schema dumper, no reference default and no fixture ids. Its last release was
-  in March 2025.
-- `rails-uuid-pk` 0.13.0 and `sqlite_crypto` 2.3.0 store UUIDs on SQLite as
-  36-character strings.
-
-The closest gem lacks four of the seven pieces, and its id format is the wrong
-one, so neither a fork nor a pull request upstream would get there. This gem
-packages the pattern Fizzy runs.
-
-Fixture ids use our own generator rather than Fizzy's: both sort like Rails'
-integer fixture ids, but Fizzy's goes through a float and put 18 of 20,004
-sample ids one millisecond off, while ours is exact integer arithmetic. Fizzy's `_uuid` label suffix is
-kept; its branch that also gave `:string` columns uuid ids is not.
-
 ## Rails versions
 
 The attribute default hooks `apply_pending_attribute_modifications`, a Rails
@@ -80,5 +58,8 @@ stops running. Widen the range only after the tests pass on the new version.
 ## Development
 
 `bin/ci` runs rubocop and the tests against the dummy app in `test/dummy`.
+The reasons behind the gem's choices are in `docs/decisions/`, and its
+releases in `CHANGELOG.md`.
 
-Parts are adapted from basecamp/fizzy; see `LICENSE.md`.
+MIT licence, except the parts adapted from basecamp/fizzy, which keep Fizzy's
+O'Saasy licence; see `LICENSE.md`.
