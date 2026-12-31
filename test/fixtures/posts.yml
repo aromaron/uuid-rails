@@ -1,0 +1,4 @@
+hello:
+  account: acme
+  external_id: <%= ActiveRecord::FixtureSet.identify("hello_uuid") %>
+  title: Hello
