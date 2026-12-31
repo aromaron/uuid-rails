@@ -5,8 +5,8 @@ module ActiveRecord
   module Type
     # UUIDv7 ids stored as 16-byte blobs and held in Ruby as 25-character
     # base36 strings, which is also how they appear in URLs and params.
-    # Database-neutral: each adapter under lib/uuid/ registers it and maps its
-    # 16-byte column type to it. After basecamp/fizzy (see LICENSE.md).
+    # Each adapter under lib/uuid/ registers it, or a subclass, and maps
+    # its column type to it. After basecamp/fizzy (see LICENSE.md).
     class Uuid < Binary
       BASE36_LENGTH = 25 # 36^25 > 2^128
       BASE36_FORMAT = /\A[0-9a-z]{25}\z/

@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "uuid-rails"
   spec.version = Uuid::VERSION
   spec.authors = [ "aromaron" ]
-  spec.summary = "UUIDv7 primary keys for SQLite Rails apps, stored as blob(16) and shown as base36"
+  spec.summary = "UUIDv7 primary keys for Rails apps on SQLite and PostgreSQL, shown as base36"
   spec.homepage = "https://github.com/aromaron/uuid-rails"
   # MIT for our own code; the parts adapted from Fizzy keep its O'Saasy licence (LICENSE.md).
   spec.licenses = [ "MIT", "Nonstandard" ]
@@ -17,5 +17,4 @@ Gem::Specification.new do |spec|
   # so the gem allows only the Rails versions it is tested on.
   spec.add_dependency "activerecord", ">= 8.1.4", "< 8.2"
   spec.add_dependency "railties", ">= 8.1.4", "< 8.2"
-  spec.add_dependency "sqlite3", ">= 2.1"
 end
